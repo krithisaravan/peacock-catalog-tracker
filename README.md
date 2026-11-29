@@ -9,8 +9,7 @@ into a Type 2 slowly changing dimension so you can answer:
 - Which titles move between services?
 
 Data: [TMDB](https://www.themoviedb.org). Streaming availability provided by
-[JustWatch](https://www.justwatch.com). *This product uses the TMDB API but
-is not endorsed or certified by TMDB.*
+[JustWatch](https://www.justwatch.com).
 
 ## How it works
 
@@ -88,7 +87,7 @@ tell exclusive licensing deals from ownership. NBCU's cable networks (USA,
 Syfy, E!, CNBC, etc.) are left out of the seed because they're being spun off
 into Versant. Check their current status before counting them.
 
-## Known limitations
+## Notes
 
 - Titles with no release or air date can't be reached once a query is
   date-split. `raw.snapshot_runs.reported_total` vs. `title_count` shows how
