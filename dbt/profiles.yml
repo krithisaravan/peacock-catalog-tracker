@@ -1,0 +1,15 @@
+# No secrets in here: everything comes from the same PG* env vars the
+# Python scripts use. Run dbt with DBT_PROFILES_DIR=. from this folder.
+peacock_tracker:
+  target: prod
+  outputs:
+    prod:
+      type: postgres
+      host: "{{ env_var('PGHOST') }}"
+      port: "{{ env_var('PGPORT', '5432') | as_number }}"
+      user: "{{ env_var('PGUSER') }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      dbname: "{{ env_var('PGDATABASE') }}"
+      sslmode: "{{ env_var('PGSSLMODE', 'require') }}"
+      schema: analytics
+      threads: 4

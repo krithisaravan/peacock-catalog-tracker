@@ -1,0 +1,56 @@
+name: daily-snapshot
+
+on:
+  schedule:
+    # 13:17 UTC (~5am Pacific). Off the top of the hour because GitHub delays
+    # or drops scheduled runs when lots of workflows fire at :00.
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Snapshot date (YYYY-MM-DD). Leave blank for today."
+        required: false
+
+concurrency:
+  group: daily-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+      PGHOST: ${{ secrets.PGHOST }}
+      PGUSER: ${{ secrets.PGUSER }}
+      PGPASSWORD: ${{ secrets.PGPASSWORD }}
+      PGDATABASE: ${{ secrets.PGDATABASE }}
+      PGPORT: "5432"
+      PGSSLMODE: require
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Snapshot catalogs
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            python -m ingest.snapshot --date "${{ github.event.inputs.date }}"
+          else
+            python -m ingest.snapshot
+          fi
+
+      - name: Enrich new titles
+        # Runs even if one provider group failed, so successful groups still get details.
+        if: always()
+        run: python -m ingest.enrich --refresh-days 120 --limit 5000
+
+      - name: dbt build
+        if: always()
+        working-directory: dbt
+        env:
+          DBT_PROFILES_DIR: .
+        run: dbt build

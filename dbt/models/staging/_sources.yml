@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: snapshot_runs
+        description: One row per snapshot attempt. Written by ingest/snapshot.py.
+      - name: catalog_snapshots
+        description: One row per title per provider group per snapshot date.
+      - name: title_details
+        description: TMDB details per title. Written by ingest/enrich.py.

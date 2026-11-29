@@ -1,0 +1,32 @@
+# Which services to track. Each group can map to several TMDB provider entries
+# (e.g. Peacock has separate entries per plan tier). Provider IDs are resolved
+# at runtime by matching these name patterns against TMDB's provider list for
+# the region, so you never hardcode IDs. Run `python -m ingest.list_providers`
+# to see the exact names TMDB uses and adjust the patterns if needed.
+region: US
+
+# Only count subscription availability (not rent/buy/ads-only listings).
+monetization_types: flatrate
+
+provider_groups:
+  peacock:
+    name_patterns: ["^Peacock"]
+  max:
+    name_patterns: ["^Max$", "^HBO Max$"]
+  paramount_plus:
+    name_patterns: ["^Paramount\\+", "^Paramount Plus"]
+  # Uncomment to add Netflix as a benchmark:
+  # netflix:
+  #   name_patterns: ["^Netflix$"]
+
+# Provider names matching these are skipped in every group. TMDB lists
+# add-on channels ("Paramount+ Amazon Channel", etc.) as separate providers;
+# we only want the direct services.
+exclude_patterns: ["Channel"]
+
+media_types: [movie, tv]
+
+# A completed run is marked 'suspect' (and ignored downstream) if it returns
+# fewer than this fraction of the previous successful run's titles. Protects
+# the SCD2 history from fake mass-removals caused by API hiccups.
+suspect_drop_ratio: 0.8

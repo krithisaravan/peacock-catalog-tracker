@@ -1,0 +1,6 @@
+requests>=2.31
+psycopg[binary]>=3.1
+pyyaml>=6.0
+dbt-postgres>=1.8,<2.0
+dbt-core>=1.10,<1.13
+pytest>=8.0

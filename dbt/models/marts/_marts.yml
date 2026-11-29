@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: dim_title
+    description: One row per title (movie or TV), with owned-vs-licensed classification.
+    columns:
+      - name: title_key
+        tests: [unique, not_null]
+      - name: content_origin
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["nbcu", "licensed", "unknown"]
+
+  - name: availability_scd2
+    description: >
+      Type 2 history of title availability per service. valid_to is exclusive
+      and null while current. is_initial_load spans have an unknown true start.
+    columns:
+      - name: availability_id
+        tests: [unique, not_null]
+      - name: valid_from
+        tests: [not_null]
+      - name: title_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_title')
+                field: title_key
+
+  - name: fct_catalog_events
+    columns:
+      - name: event_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["added", "removed"]
+      - name: event_date
+        tests: [not_null]
+
+  - name: mart_monthly_churn
+    columns:
+      - name: churn_rate
+        description: removals / titles_at_start; null when titles_at_start is 0.
+
+  - name: mart_title_stays
+  - name: mart_title_moves
