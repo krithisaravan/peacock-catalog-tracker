@@ -5,6 +5,10 @@ on:
     # 13:17 UTC (~5am Pacific). Off the top of the hour because GitHub delays
     # or drops scheduled runs when lots of workflows fire at :00.
     - cron: "17 13 * * *"
+    # Second attempt: GitHub often delays scheduled runs by hours. Snapshots
+    # are idempotent per UTC date, so a run landing on the same date just
+    # replaces the earlier one.
+    - cron: "17 19 * * *"
   workflow_dispatch:
     inputs:
       date:
