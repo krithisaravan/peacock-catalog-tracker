@@ -29,6 +29,10 @@ models:
     marts:
       +materialized: table
       +schema: marts
+      # Read-only access for the dashboard. The role must exist before
+      # dbt build runs (see setup/dashboard_reader.sql).
+      +grants:
+        select: ["dashboard_reader"]
 
 seeds:
   peacock_tracker:

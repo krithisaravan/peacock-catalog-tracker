@@ -6,3 +6,4 @@ dbt/dbt_packages/
 dbt/logs/
 dbt/.user.yml
 .venv/
+.streamlit/secrets.toml

@@ -24,7 +24,7 @@ ownership as (
         union all
         select unnest(d.network_names), 'network'
     ) x
-    join nbcu n on n.name = lower(x.name) and n.entity_type = x.kind
+    join nbcu n on n.name = lower(x.name)
     group by 1, 2
 )
 

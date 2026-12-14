@@ -44,5 +44,11 @@ models:
       - name: churn_rate
         description: removals / titles_at_start; null when titles_at_start is 0.
 
+  - name: mart_daily_catalog
+    description: Titles available per service per tracked day (from the SCD2 history), by content origin.
+    columns:
+      - name: titles
+        tests: [not_null]
+
   - name: mart_title_stays
   - name: mart_title_moves

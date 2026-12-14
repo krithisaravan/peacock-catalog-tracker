@@ -1,15 +1,44 @@
 entity_name,entity_type,notes
 Universal Pictures,company,
-Focus Features,company,
-DreamWorks Animation,company,
-Illumination,company,TMDB name for Illumination Entertainment
+Universal Pictures Content Group,company,
+Universal International Pictures,company,historical Universal label
+Universal Studios,company,
 Universal Television,company,
-Universal Content Productions,company,
-Universal Studio Group,company,
+Universal Television Entertainment,company,
+Universal Television Alternative Studio,company,
+Universal Television Alternative Studio UK Productions,company,
+Universal Media Studios,company,former name of Universal Television
+Universal Global Television,company,
+Universal International Studios,company,
+UCP,company,abbreviation of Universal Content Productions
+Universal Parks & Resorts,company,
 NBCUniversal,company,
-NBC Universal Television,company,legacy name variant
-Working Title Films,company,majority-owned by Universal; decide whether to count it
+NBCUniversal International Studios,company,
+NBCUniversal Syndication Studios,company,
+NBCUniversal Entertainment Japan,company,
+NBCUniversal Local,company,
+NBC Productions,company,former name of NBC's in-house studio
+NBC Studios,company,former name of NBC's in-house studio
+NBC News,company,stayed with NBCU after the Versant spin-off
+NBC News Studios,company,
+NBC Sports Films,company,
+Peacock Productions,company,NBC News longform unit
+Focus Features,company,
+DreamWorks Animation,company,not DreamWorks Pictures (Amblin)
+DreamWorks Animation Television,company,
+Illumination,company,
+Working Title,company,majority-owned by Universal
+Working Title Films,company,majority-owned by Universal
+Working Title Television,company,
+Carnival Films,company,owned by NBCUniversal International Studios
+Telemundo Studios,company,
+Telemundo Global Studios,company,
+Telemundo - RTI,company,co-production credit
 NBC,network,
-Bravo,network,
-Peacock,network,Peacock originals count as owned/exclusive
+NBC Connecticut,network,NBCU-owned local station
+NBC Sports Network,network,defunct but NBCU-owned
+NBC.com,network,
+Bravo,network,stayed with NBCU after the Versant spin-off
 Telemundo,network,
+Universal Kids,network,
+Peacock,network,Peacock originals count as owned/exclusive
